@@ -60,6 +60,7 @@ namespace HorseRenamer
 
             var horseName = horse.getName();
             Monitor.Log($"[Horse Renamer] Renaming horse - current name {horseName}", LogLevel.Debug);
+            Game1.player.horseName.Value = null;
             Game1.activeClickableMenu = (IClickableMenu)new NamingMenu(
                 b: new NamingMenu.doneNamingBehavior(horse.nameHorse),
                 title: Game1.content.LoadString("Strings\\Characters:NameYourHorse"),
